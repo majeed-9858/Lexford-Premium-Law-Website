@@ -1,0 +1,2 @@
+# SPA fallback so deep links such as /attorneys/marcus-ellery resolve on static hosts.
+/*  /index.html  200

@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #080808;
+    --charcoal: #111315;
+    --gold: #c99a4a;
+    --gold-soft: #e0b866;
+    --offwhite: #f5f3ee;
+    --muted: #a6a6a6;
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-ink text-offwhite font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-medium text-offwhite;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgba(201, 154, 74, 0.32);
+    color: #f5f3ee;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-soft);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Custom scrollbar — desktop only, subtle gold thumb. */
+  @media (min-width: 1024px) {
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2b2d;
+      border-radius: 999px;
+      border: 3px solid #0b0c0d;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-deep, #a87f36);
+    }
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-[clamp(4.5rem,9vw,9rem)];
+  }
+
+  .eyebrow {
+    @apply font-sans text-eyebrow uppercase text-gold;
+  }
+
+  .hairline {
+    @apply block h-px w-full bg-white/10;
+  }
+
+  .glass-panel {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .gold-rule {
+    background: linear-gradient(
+      90deg,
+      rgba(201, 154, 74, 0) 0%,
+      rgba(201, 154, 74, 0.9) 50%,
+      rgba(201, 154, 74, 0) 100%
+    );
+  }
+
+  /* Animated underline used across nav and inline links. */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after,
+  .link-underline[data-active='true']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .article-body {
+    @apply text-[1.0625rem] leading-[1.85] text-white/70;
+  }
+  .article-body h2 {
+    @apply mt-12 mb-4 font-serif text-[1.9rem] leading-tight text-offwhite;
+  }
+  .article-body h3 {
+    @apply mt-9 mb-3 font-serif text-[1.45rem] leading-snug text-offwhite;
+  }
+  .article-body p + p {
+    @apply mt-5;
+  }
+  .article-body ul {
+    @apply my-6 space-y-3 pl-1;
+  }
+  .article-body li {
+    @apply relative pl-6;
+  }
+  .article-body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 10px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .article-body blockquote {
+    @apply my-9 border-l border-gold/60 pl-6 font-serif text-[1.4rem] italic leading-snug text-offwhite/90;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+}
+
+/* Hide the native cursor only where the custom one is actually running. */
+html[data-custom-cursor='true'],
+html[data-custom-cursor='true'] a,
+html[data-custom-cursor='true'] button,
+html[data-custom-cursor='true'] input,
+html[data-custom-cursor='true'] textarea,
+html[data-custom-cursor='true'] select,
+html[data-custom-cursor='true'] label {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
